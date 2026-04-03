@@ -8,7 +8,7 @@ import Cards from './Cards/Cards.tsx'
 import InputField from './InputField/InputField.tsx';
 import { useState, useRef, useContext  } from 'react'
 import { UserContext } from './context/name.context.tsx'
-import { Routes, Route } from 'react-router'
+import { Routes, Route, useNavigate } from 'react-router'
 import Menu from './MenuR/Menu.tsx'
 import Login from './LoginR/Login.tsx'
 import Movie from './MovieR/Movie.tsx'
@@ -26,6 +26,8 @@ function App() {
   });
   const nameRef = useRef<HTMLInputElement>(null);
   const { setCurrentUser } = useContext(UserContext);
+    const navigate = useNavigate();
+
 
 
   const handleLogin = () => {
@@ -51,6 +53,7 @@ function App() {
       setProfiles(newProfiles);
       localStorage.setItem('profiles', JSON.stringify(newProfiles));
       nameRef.current.value = '';
+      navigate("/");
     }
 
   };
